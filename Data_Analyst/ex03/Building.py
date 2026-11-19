@@ -1,54 +1,62 @@
 import psycopg2
-import numpy as np
 import matplotlib.pyplot as plt
-
-
+import seaborn as sns
 
 conn_string = "host='localhost' dbname='piscineds' user='machouba' password='mysecretpassword' port='5432'"
 
+# Nombre d'achats par client (on garde les clients à moins de 40 achats)
+frequency = """
+    SELECT user_id, COUNT(*) AS frequency
+    FROM customers
+    WHERE event_type = 'purchase'
+    GROUP BY user_id
+    HAVING COUNT(*) < 40;
+"""
+
+# Total dépensé par client (on garde les clients à moins de 225 ₳)
+monetary = """
+    SELECT user_id, SUM(price) AS monetary
+    FROM customers
+    WHERE event_type = 'purchase'
+    GROUP BY user_id
+    HAVING SUM(price) < 225;
+"""
+
 try:
-    with open("Building.sql", "r") as file:
-        sql_script = file.read()
-    with open("Building1.sql", "r") as file:
-        sql_script1 = file.read()
-    print("SQL scripts loaded successfully")
     conn = psycopg2.connect(conn_string)
     print("Connection successful")
-    cursor = conn.cursor()
-    cursor.execute(sql_script)
-    data_frequency = cursor.fetchall()
-    print("Data_frequency fetched successfully")
-    cursor.execute(sql_script1)
-    data_monetary = cursor.fetchall()
-    print("Data_monetary fetched successfully")
-    conn.commit()
-    cursor.close()
+    with conn.cursor() as cursor:
+        cursor.execute(frequency)
+        data_frequency = cursor.fetchall()
+        cursor.execute(monetary)
+        data_monetary = cursor.fetchall()
+        print("Data fetched successfully")
     conn.close()
-    print("Connection closed")
 
-    freq = [row[1] for row in data_frequency if row[1] <= 40]
-    mony = [row[1] for row in data_monetary]
 
-    fig, ax = plt.subplots(1, 2, figsize=(15, 6))
+    freq = [row[1] for row in data_frequency]
+    mony = [float(row[1]) for row in data_monetary]
 
-    ax[0].grid(True,zorder=-1)
-    ax[0].hist(freq, bins=5, edgecolor='k')
-    ax[0].set_xlabel("Frequency")
-    ax[0].set_ylabel("Customers")
-    ax[0].set_xticks(range(0, 39, 10))
-    ax[0].set_ylim(0, 60000)
+    sns.set_theme(style="darkgrid")
+    fig, ax = plt.subplots(1, 2, figsize=(14, 6))
 
-    ax[1].grid(True,zorder=-1)
-    ax[1].hist(mony, bins=5, edgecolor='k')
-    ax[1].set_xlabel("Monetary value in A")
-    ax[1].set_ylabel("Customers")
+    # 1. Nombre de clients selon le nombre d'achats
+    ax[0].hist(freq, bins=5, color="lightsteelblue", edgecolor="white")
+    ax[0].set_xlabel("frequency")
+    ax[0].set_ylabel("customers")
+    ax[0].set_xticks(range(0, 40, 10))
+    ax[0].set_yticks(range(0, 70000, 10000))
 
-    for a in ax:
-        a.yaxis.grid(True, linestyle='-', alpha=0.7)
-        a.set_axisbelow(True)
+    # 2. Nombre de clients selon le montant dépensé (barres de 50 ₳ centrées sur 0, 50, 100...)
+    ax[1].hist(mony, bins=range(-25, 250, 50), color="lightsteelblue", edgecolor="white")
+    ax[1].set_xlabel("monetary value in ₳")
+    ax[1].set_ylabel("customers")
+    ax[1].set_xticks(range(0, 250, 50))
+    ax[1].set_yticks(range(0, 45000, 5000))
 
     plt.tight_layout()
     plt.show()
-
+except KeyboardInterrupt:
+    print("\rProcess interrupted by user")
 except Exception as e:
     print("Error:", e)

@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS customers AS (
+    SELECT * FROM data_2022_dec
+    UNION ALL
+    SELECT * FROM data_2022_nov
+    UNION ALL
+    SELECT * FROM data_2022_oct
+    UNION ALL
+    SELECT * FROM data_2023_jan
+    UNION ALL
+    SELECT * FROM data_2023_feb
+);
+
+-- DROP TABLE IF EXISTS data_2022_dec;
+-- DROP TABLE IF EXISTS data_2022_nov;
+-- DROP TABLE IF EXISTS data_2022_oct;
+-- DROP TABLE IF EXISTS data_2023_jan;
+-- DROP TABLE IF EXISTS data_2023_feb;

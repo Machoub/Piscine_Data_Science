@@ -1,0 +1,17 @@
+# Installation (depuis le dossier DS_01) :
+# uv venv
+# source .venv/bin/activate
+# uv pip install -r requirements.txt
+#
+# Lancer les exos (depuis le dossier de chaque exo) :
+#   cd ex00 && python Histogram.py
+#   cd ex01 && python Correlation.py
+#   cd ex02 && python points.py
+#   cd ex03 && python standardization.py
+#   cd ex04 && python Normalization.py
+#   cd ex05 && python split.py ../Train_knight.csv
+
+pandas
+numpy
+matplotlib
+scikit-learn
