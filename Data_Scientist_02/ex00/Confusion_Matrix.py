@@ -59,8 +59,9 @@ def confusion_matrix(truth, prediction):
     recall = true_positive / (true_positive + false_negative) if (true_positive + false_negative) > 0 else 0
     precision = true_positive / (true_positive + false_positive) if (true_positive + false_positive) > 0 else 0
     f1_score = 2 * (precision * recall) / (precision + recall) if (precision + recall) > 0 else 0
-    sith_precision = true_negative / (true_negative + false_positive) if (true_negative + false_positive) > 0 else 0
-    sith_recall = true_negative / (true_negative + false_negative) if (true_negative + false_negative) > 0 else 0
+    # Sith = the positive class here: "predicted Sith" = TN + FN, "really Sith" = TN + FP
+    sith_precision = true_negative / (true_negative + false_negative) if (true_negative + false_negative) > 0 else 0
+    sith_recall = true_negative / (true_negative + false_positive) if (true_negative + false_positive) > 0 else 0
     sith_f1 = 2 * (sith_precision * sith_recall) / (sith_precision + sith_recall) if (sith_precision + sith_recall) > 0 else 0
     print_report(
     (precision, recall, f1_score, true_positive + false_negative),               # Jedi
@@ -68,13 +69,13 @@ def confusion_matrix(truth, prediction):
     Accuracy,
     len(truth),
     )
-    print(f"\n[[{true_positive}, {false_negative}]\n [{false_positive}, {true_negative}]]")
+    print(f"\n[[{true_positive} {false_negative}]\n [{false_positive} {true_negative}]]")
     display(true_positive, true_negative, false_positive, false_negative)
 
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        print("Usage: python Confusion_Matrix.py <truth_file> <prediction_file>")
+        print("Usage: python Confusion_Matrix.py <prediction_file> <truth_file>")
         sys.exit(1)
     truth_file = read_file(sys.argv[2])
     prediction_file = read_file(sys.argv[1])
