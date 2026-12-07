@@ -1,1 +1,8 @@
 .venv
+
+# Sujets
+*.pdf
+
+# Python
+__pycache__/
+*.pyc

@@ -32,47 +32,49 @@ def print_report(jedi, sith, accuracy, total):
 
 
 def confusion_matrix(truth, prediction):
-    if len(truth) != len(prediction):
-        raise ValueError("Truth and prediction arrays must have the same length.")
+    try:
+        if len(truth) != len(prediction):
+            raise ValueError("Truth and prediction arrays must have the same length.")
 
-    true_positive = 0
-    true_negative = 0
-    false_positive = 0
-    false_negative = 0
+        true_positive = 0
+        true_negative = 0
+        false_positive = 0
+        false_negative = 0
 
-    for t, p in zip(truth, prediction):
-        if t == 'Jedi' and p == 'Jedi':
-            true_positive += 1
-        elif t == 'Sith' and p == 'Sith':
-            true_negative += 1
-        elif t == 'Sith' and p == 'Jedi':
-            false_positive += 1
-        elif t == 'Jedi' and p == 'Sith':
-            false_negative += 1
+        for t, p in zip(truth, prediction):
+            if t == 'Jedi' and p == 'Jedi':
+                true_positive += 1
+            elif t == 'Sith' and p == 'Sith':
+                true_negative += 1
+            elif t == 'Sith' and p == 'Jedi':
+                false_positive += 1
+            elif t == 'Jedi' and p == 'Sith':
+                false_negative += 1
 
-    # print(f"True Positive: {true_positive}")
-    # print(f"True Negative: {true_negative}")
-    # print(f"False Positive: {false_positive}")
-    # print(f"False Negative: {false_negative}")
+        Accuracy = (true_positive + true_negative) / len(truth)
+        recall = true_positive / (true_positive + false_negative) if (true_positive + false_negative) > 0 else 0
+        precision = true_positive / (true_positive + false_positive) if (true_positive + false_positive) > 0 else 0
+        f1_score = 2 * (precision * recall) / (precision + recall) if (precision + recall) > 0 else 0
+        # Sith = the positive class here: "predicted Sith" = TN + FN, "really Sith" = TN + FP
+        sith_precision = true_negative / (true_negative + false_negative) if (true_negative + false_negative) > 0 else 0
+        sith_recall = true_negative / (true_negative + false_positive) if (true_negative + false_positive) > 0 else 0
+        sith_f1 = 2 * (sith_precision * sith_recall) / (sith_precision + sith_recall) if (sith_precision + sith_recall) > 0 else 0
+        
+        print_report(
+        (precision, recall, f1_score, true_positive + false_negative),               # Jedi
+        (sith_precision, sith_recall, sith_f1, true_negative + false_positive),      # Sith
+        Accuracy,
+        len(truth),
+        )
 
-    Accuracy = (true_positive + true_negative) / len(truth)
-    recall = true_positive / (true_positive + false_negative) if (true_positive + false_negative) > 0 else 0
-    precision = true_positive / (true_positive + false_positive) if (true_positive + false_positive) > 0 else 0
-    f1_score = 2 * (precision * recall) / (precision + recall) if (precision + recall) > 0 else 0
-    # Sith = the positive class here: "predicted Sith" = TN + FN, "really Sith" = TN + FP
-    sith_precision = true_negative / (true_negative + false_negative) if (true_negative + false_negative) > 0 else 0
-    sith_recall = true_negative / (true_negative + false_positive) if (true_negative + false_positive) > 0 else 0
-    sith_f1 = 2 * (sith_precision * sith_recall) / (sith_precision + sith_recall) if (sith_precision + sith_recall) > 0 else 0
-    
-    print_report(
-    (precision, recall, f1_score, true_positive + false_negative),               # Jedi
-    (sith_precision, sith_recall, sith_f1, true_negative + false_positive),      # Sith
-    Accuracy,
-    len(truth),
-    )
-    
-    print(f"\n[[{true_positive} {false_negative}]\n [{false_positive} {true_negative}]]")
-    display(true_positive, true_negative, false_positive, false_negative)
+        print(f"\n[[{true_positive} {false_negative}]\n [{false_positive} {true_negative}]]")
+        display(true_positive, true_negative, false_positive, false_negative)
+    except Exception as e:
+        print(f"Error: {e}")
+        sys.exit(1)
+    except KeyboardInterrupt as e:
+        print(f"\rInterrupted {e}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -28,7 +28,7 @@ Data_Scientist_02/
 
 ## Installer l'environnement
 
-Depuis la racine du dépôt (`Piscine_Data_Science/`), avec [uv](https://docs.astral.sh/uv/) :
+Depuis `Data_Scientist_02/`, avec [uv](https://docs.astral.sh/uv/) :
 
 ```bash
 uv venv .venv
