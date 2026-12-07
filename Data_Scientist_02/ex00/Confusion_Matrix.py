@@ -50,10 +50,10 @@ def confusion_matrix(truth, prediction):
         elif t == 'Jedi' and p == 'Sith':
             false_negative += 1
 
-    print(f"True Positive: {true_positive}")
-    print(f"True Negative: {true_negative}")
-    print(f"False Positive: {false_positive}")
-    print(f"False Negative: {false_negative}")
+    # print(f"True Positive: {true_positive}")
+    # print(f"True Negative: {true_negative}")
+    # print(f"False Positive: {false_positive}")
+    # print(f"False Negative: {false_negative}")
 
     Accuracy = (true_positive + true_negative) / len(truth)
     recall = true_positive / (true_positive + false_negative) if (true_positive + false_negative) > 0 else 0
@@ -63,12 +63,14 @@ def confusion_matrix(truth, prediction):
     sith_precision = true_negative / (true_negative + false_negative) if (true_negative + false_negative) > 0 else 0
     sith_recall = true_negative / (true_negative + false_positive) if (true_negative + false_positive) > 0 else 0
     sith_f1 = 2 * (sith_precision * sith_recall) / (sith_precision + sith_recall) if (sith_precision + sith_recall) > 0 else 0
+    
     print_report(
     (precision, recall, f1_score, true_positive + false_negative),               # Jedi
     (sith_precision, sith_recall, sith_f1, true_negative + false_positive),      # Sith
     Accuracy,
     len(truth),
     )
+    
     print(f"\n[[{true_positive} {false_negative}]\n [{false_positive} {true_negative}]]")
     display(true_positive, true_negative, false_positive, false_negative)
 
