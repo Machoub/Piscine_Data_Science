@@ -1,5 +1,8 @@
 # Ne garder sur GitHub que les fichiers rendus à l'école (+ README et requirements)
 
+# .gitignore des modules (gardés en local seulement)
+*/.gitignore
+
 # Sujets
 *.pdf
 
