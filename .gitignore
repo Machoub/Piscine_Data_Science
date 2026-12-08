@@ -1,8 +1,28 @@
-.venv
+# Ne garder sur GitHub que les fichiers rendus à l'école (+ README et requirements)
 
 # Sujets
 *.pdf
 
+# Données (fournies avec les sujets, trop lourdes)
+*.csv
+*.zip
+predictions.txt
+truth.txt
+
+# Fichiers générés par les scripts
+*.txt
+!requirements.txt
+*.png
+*.jpg
+
 # Python
+.venv/
+venv/
 __pycache__/
 *.pyc
+.ipynb_checkpoints/
+
+# Éditeur et système
+.vscode/
+.idea/
+.DS_Store
